@@ -1,17 +1,44 @@
-# Planit — Interactive Event Marketplace Prototype
+# Planit — Event Services Marketplace Prototype
 
-Public demo: https://planit-prototype-nainzulqar3147-9531.vercel.app
+**Live production prototype:** https://planit-prototype.vercel.app  
+**Source repository:** https://github.com/nainzulqar3147-lgtm/planit-prototype
 
-## Prototype features
-- Responsive event planner and PKR budget calculator
-- Fictional demo vendor profiles and individually priced service listings
-- Search, category filters, add/remove services and guest-based estimates
-- Browser-local customer/vendor demo account creation and sign-in
-- Demo checkout with JazzCash, Easypaisa, bank transfer, card and direct-to-vendor options
-- Booking confirmation and browser-local booking history
-- Installable PWA shell
+## Product direction
 
-## Important prototype limitations
-All vendors, ratings, jobs and prices are illustrative fictional data, not verified businesses or live quotations. Accounts and bookings are stored only in the visitor's browser; there is no shared database, production authentication, vendor notification, availability system or cross-device sync. Passwords are hashed in-browser for this demonstration, but this is not production-grade authentication. Payment options are visual simulations only: no payment details are collected and no money is processed. Planit Guide uses fixed planning rules, not a live AI model.
+Planit is designed as a two-sided marketplace that connects customers planning events with independent event service providers. The customer experience focuses on discovery, comparison, event briefs and booking status. The vendor experience focuses on business onboarding, service listings, review and enquiries.
 
-A production launch requires a backend database, secure authentication, verified vendor onboarding, booking/availability workflows, privacy and terms pages, and payment-gateway integration with the relevant providers.
+The interface borrows general marketplace patterns (search, category browsing, provider cards, filters, saved plan and booking progress) without copying another company's branding or assets.
+
+## Working prototype features
+
+- Search and browse provider offers by category and city.
+- Provider cards with service scope, pricing basis, service area and sample/demo approval labels.
+- Event plan with per-guest, per-hour and per-event budget estimates.
+- Quote-only offers where a fixed price would be misleading.
+- Event brief submission and local customer request history.
+- Vendor application with business details and initial service listing.
+- Demo review desk with approve/reject decisions.
+- Demo vendor enquiry inbox after local approval.
+- Responsive layout and PWA shell.
+
+## Pricing integrity
+
+Published public Karachi price references are used as planning benchmarks. They are not Planit partner offers or verified live quotes. The app shows the source and the scope caveat on each reference listing. Customer prices should be confirmed in a written quote before a booking is treated as confirmed.
+
+See [MARKET_RESEARCH.md](MARKET_RESEARCH.md) and [PRODUCT_STRATEGY.md](PRODUCT_STRATEGY.md).
+
+## Critical prototype limitations
+
+All sample provider names are fictional. No ratings, reviews, completed jobs or real verification claims are used. "Approved in demo" means only that a local browser demo reviewer clicked approve; it is not real-world vetting.
+
+Applications, decisions, event requests and enquiry responses are saved in the visitor's browser only. There is no shared database, secure authentication, role-based admin access, vendor notification, date availability engine, payment gateway, escrow, refunds, tax calculation or cross-device sync. The review desk is openly accessible and is included only to demonstrate the workflow. Do not enter CNIC, bank account, card or password details.
+
+## Production work required
+
+1. Backend database and secure API for users, vendor profiles, listings, requests, quotes, bookings and audit records.
+2. Authentication with customer, vendor reviewer and admin roles; server-side authorization.
+3. Secure document storage and manual identity/business verification policy.
+4. Vendor availability calendars, quote versioning, messaging, cancellation and dispute workflows.
+5. Payment gateway integration, deposit/payout rules, reconciliation, refunds and tax review.
+6. Vendor terms, customer terms, privacy notice, consent, retention and security controls.
+7. Pilot onboarding with actual Karachi providers and written, date-specific price quotes.
