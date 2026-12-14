@@ -32,7 +32,7 @@
     <p>Discover event professionals, compare what they offer and send a booking request in one place. Planit connects customers with independent service providers.</p>
     <div class="searchbox">
       <div class="searchfield"><label>WHAT ARE YOU PLANNING?</label><select id="eventType"><option>University / institutional event</option><option>Corporate / conference</option><option>Private celebration</option><option>Wedding / large function</option><option>Exhibition / launch</option></select></div>
-      <div class="searchfield"><label>LOCATION</label><input id="heroArea" placeholder="Area or venue"></div>
+      <div class="searchfield"><label>AREA FOR YOUR REQUEST</label><input id="heroArea" placeholder="Area or venue"></div>
       <div class="searchfield"><label>EVENT DATE</label><input id="heroDate" type="date"></div>
       <div class="searchfield"><label>GUESTS</label><input id="guestCount" type="number" min="1" value="120"></div>
       <button class="searchaction" id="findProviders">Find providers</button>
@@ -46,7 +46,9 @@
       <div class="toolbar"><input id="searchInput" placeholder="Search provider or service"><select id="categoryFilter"><option value="All">All categories</option><option>Catering</option><option>Venues</option><option>Décor & styling</option><option>Audio & visual</option><option>Photography & video</option><option>Event coordination</option></select><select id="sortFilter"><option value="recommended">Recommended</option><option value="low">Lowest starting price</option><option value="high">Highest starting price</option></select></div>
     </div>
     <div class="exploregrid">
-      <section><div id="resultMeta" class="subtle" style="margin-bottom:10px"></div><div class="providergrid" id="providerGrid"></div>
+      <section><div id="resultMeta" class="subtle" style="margin-bottom:10px"></div>
+        <div class="comparebar" id="compareBar" style="display:none"><div><b style="font-size:11px">Provider comparison</b><div class="subtle" id="compareMeta">0 of 3 providers selected</div></div><div style="display:flex;gap:7px"><button class="btn btn-outline" id="clearCompare">Clear</button><button class="btn btn-green" id="showCompare" disabled>Compare offers</button></div></div>
+        <div class="providergrid" id="providerGrid"></div>
         <div class="info-strip"><span style="font-size:20px">ⓘ</span><div><b>How pricing works</b><p>“From” prices are planning references, not confirmed offers. Some providers quote per guest, per hour or per event. Final scope, availability, transport, taxes and overtime must be agreed in the written quote.</p></div></div>
       </section>
       <aside class="planpanel">
@@ -170,7 +172,7 @@ const samples=[
  {id:'s7',vendorId:'sample-coordination',vendor:'Sample Event Operations',category:'Event coordination',name:'Day-of event coordination',priceMin:125000,priceMax:125000,unit:'per event',icon:'◷',area:'Karachi · Scope dependent',description:'Published starting guide for one lead operations director and one on-ground coordinator for an event day.',inclusions:'Confirm hours, staff count, rehearsal, vendor check-ins and responsibility boundaries.',source:'Momento published Karachi service pricing guide, 2026.',status:'sample',kind:'sample'}
 ];
 let state=loadState();
-let cart=[];
+let cart=[],compareIds=[];
 let activeCategory='All';
 function loadState(){try{let x=JSON.parse(localStorage.getItem(STORAGE)||'{}');return {applications:Array.isArray(x.applications)?x.applications:[],listings:Array.isArray(x.listings)?x.listings:[],bookings:Array.isArray(x.bookings)?x.bookings:[],decisions:Array.isArray(x.decisions)?x.decisions:[]}}catch(e){return {applications:[],listings:[],bookings:[],decisions:[]}}}
 function saveState(){localStorage.setItem(STORAGE,JSON.stringify(state))}
@@ -188,17 +190,19 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 function renderCategories(){$('categories').innerHTML=categories.map(c=>'<button class="cat '+(activeCategory===c.name?'active':'')+'" data-cat="'+esc(c.name)+'"><span class="caticon">'+c.icon+'</span><strong>'+esc(c.name)+'</strong><small>'+esc(c.desc)+'</small></button>').join('');document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{activeCategory=activeCategory===b.dataset.cat?'All':b.dataset.cat;$('categoryFilter').value=activeCategory;renderCategories();renderListings()}))}
 function currentGuests(){return Math.max(1,Number($('guestCount').value)||1)}
 function renderListings(){
- let q=$('searchInput').value.toLowerCase().trim(),cat=$('categoryFilter').value,loc=$('globalCity').value,area=$('heroArea').value.toLowerCase().trim();
- let list=allListings().filter(x=>(cat==='All'||x.category===cat)&&(activeCategory==='All'||x.category===activeCategory)&&(!area||x.area.toLowerCase().includes(area)||x.area.toLowerCase().includes('citywide'))&&[x.vendor,x.name,x.category,x.description,x.area].join(' ').toLowerCase().includes(q));
+ let q=$('searchInput').value.toLowerCase().trim(),cat=$('categoryFilter').value,loc=$('globalCity').value;
+ let list=allListings().filter(x=>(cat==='All'||x.category===cat)&&(activeCategory==='All'||x.category===activeCategory)&&[x.vendor,x.name,x.category,x.description,x.area].join(' ').toLowerCase().includes(q));
  if($('sortFilter').value==='low')list.sort((a,b)=>(a.priceMin||Infinity)-(b.priceMin||Infinity));
  if($('sortFilter').value==='high')list.sort((a,b)=>(b.priceMin||0)-(a.priceMin||0));
  $('resultMeta').textContent=list.length+' provider offers · '+loc+' · '+currentGuests()+' guests';
  $('providerGrid').innerHTML=list.map(x=>{
   let isApproved=x.status==='approved_demo',tag=isApproved?'Approved in demo':'Sample reference';
-  return '<article class="provider"><div class="provider-top"><div class="provider-icon">'+esc(x.icon||'✦')+'</div><span class="status-tag '+(isApproved?'approved':'')+'">'+tag+'</span></div><div class="provider-body"><div class="provider-meta">'+esc(x.category)+' · '+esc(x.area)+'</div><h3>'+esc(x.name)+'</h3><div class="subtle">by '+esc(x.vendor)+'</div><p>'+esc(x.description)+'</p><div class="provider-foot"><div class="pricecopy">'+(x.unit==='quote'?'': 'Pricing reference')+'<br><strong>'+esc(priceText(x))+'</strong><small>'+esc(x.unit==='per hour'?'Estimate assumes 4 hours':x.unit==='per guest'?'Calculated using guest count':'Scope and availability to confirm')+'</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-outline" data-detail="'+esc(x.id)+'">Details</button><button class="btn btn-green" data-add="'+esc(x.id)+'">＋ Add</button></div></div></div></article>'
+  return '<article class="provider"><div class="provider-top"><div class="provider-icon">'+esc(x.icon||'✦')+'</div><span class="status-tag '+(isApproved?'approved':'')+'">'+tag+'</span></div><div class="provider-body"><div class="provider-meta">'+esc(x.category)+' · '+esc(x.area)+'</div><h3>'+esc(x.name)+'</h3><div class="subtle">by '+esc(x.vendor)+'</div><p>'+esc(x.description)+'</p><div class="provider-foot"><div class="pricecopy">'+(x.unit==='quote'?'': 'Pricing reference')+'<br><strong>'+esc(priceText(x))+'</strong><small>'+esc(x.unit==='per hour'?'Estimate assumes 4 hours':x.unit==='per guest'?'Calculated using guest count':'Scope and availability to confirm')+'</small></div><div style="display:flex;flex-direction:column;gap:5px"><button class="btn btn-outline" data-detail="'+esc(x.id)+'">Details</button><button class="btn btn-outline" data-compare="'+esc(x.id)+'">'+(compareIds.includes(x.id)?'Added to compare':'Compare')+'</button><button class="btn btn-green" data-add="'+esc(x.id)+'">＋ Add</button></div></div></div></article>'
  }).join('')||'<div class="empty" style="grid-column:1/-1">No matching providers. Change the search or choose another category.</div>';
  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>addToPlan(b.dataset.add)));
  document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>showDetails(b.dataset.detail)));
+ document.querySelectorAll('[data-compare]').forEach(b=>b.addEventListener('click',()=>toggleCompare(b.dataset.compare)));
+ renderCompareBar();
 }
 function addToPlan(id){let x=allListings().find(a=>a.id===id);if(!x)return;let existing=cart.find(a=>a.id===id);if(existing)existing.qty++;else cart.push({id:id,qty:1});renderPlan();toast('Added to your event plan')}
 function removeFromPlan(id){cart=cart.filter(x=>x.id!==id);renderPlan()}
@@ -209,6 +213,30 @@ function renderPlan(){let guests=currentGuests(),sub=0,quotes=0;$('planMeta').te
  $('requestPlanSummary').textContent=cart.length?cart.map(i=>{let x=allListings().find(a=>a.id===i.id);return x?x.name+' — '+(x.unit==='quote'?'quote required':priceText(x)) : ''}).join(' · '):'No services selected. You can submit a general enquiry.';
  $('requestGuests').value=guests;$('requestCity').value=$('globalCity').value;$('requestArea').value=$('heroArea').value;$('requestDate').value=$('heroDate').value;
  $('requestCount').textContent=state.bookings.length?' ('+state.bookings.length+')':'';
+}
+function toggleCompare(id){
+ if(compareIds.includes(id)){compareIds=compareIds.filter(x=>x!==id)}
+ else if(compareIds.length>=3){toast('Compare up to three offers at a time.');return}
+ else{compareIds.push(id)}
+ renderListings();renderCompareBar();
+}
+function renderCompareBar(){
+ let bar=$('compareBar');if(!bar)return;
+ bar.style.display=compareIds.length?'flex':'none';
+ $('compareMeta').textContent=compareIds.length+' of 3 providers selected';
+ $('showCompare').disabled=compareIds.length<2;
+ $('clearCompare').onclick=()=>{compareIds=[];renderListings()};
+ $('showCompare').onclick=showComparison;
+}
+function showComparison(){
+ let offers=compareIds.map(id=>allListings().find(x=>x.id===id)).filter(Boolean);
+ if(offers.length<2){toast('Select at least two offers to compare.');return}
+ $('detailTitle').textContent='Compare selected offers';
+ $('detailContent').innerHTML='<div class="subtle" style="margin-bottom:10px">Compare pricing basis, service scope and location before sending an event brief.</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #e1e8e3">Compare</th>'+offers.map(x=>'<th style="text-align:left;padding:9px;border-bottom:1px solid #e1e8e3">'+esc(x.name)+'</th>').join('')+'</tr></thead><tbody>'+[
+ ['Provider',x=>x.vendor],['Category',x=>x.category],['Starting price',x=>priceText(x)],['Service area',x=>x.area],['Scope',x=>x.description],['Confirm before booking',x=>x.inclusions],['Reference',x=>x.source]
+].map(row=>'<tr><th style="text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #eef2ee;color:#61736a">'+row[0]+'</th>'+offers.map(x=>'<td style="vertical-align:top;min-width:140px;padding:9px;border-bottom:1px solid #eef2ee">'+esc(row[1](x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="notice">Sample and market-reference offers are not verified Planit providers. Confirm written scope, availability and final price with the supplier.</div><button class="btn btn-green widebtn" id="compareAddAll">Add all selected offers to event plan</button>';
+ $('detailModal').classList.add('show');
+ $('compareAddAll').onclick=()=>{offers.forEach(x=>{if(!cart.some(c=>c.id===x.id))cart.push({id:x.id,qty:1})});renderPlan();$('detailModal').classList.remove('show');toast('Compared offers added to your event plan')};
 }
 function showDetails(id){let x=allListings().find(a=>a.id===id);if(!x)return;$('detailTitle').textContent=x.name;$('detailContent').innerHTML='<div class="subtle">'+esc(x.category)+' · '+esc(x.area)+'</div><h3 style="font-size:14px;margin:12px 0 5px">'+esc(x.vendor)+'</h3><p class="subtle">'+esc(x.description)+'</p><div class="statuscard"><b style="font-size:11px">Pricing basis</b><p class="subtle">'+esc(priceText(x))+'</p><b style="font-size:11px">Scope to confirm</b><p class="subtle">'+esc(x.inclusions)+'</p><div class="subtle" style="margin-top:8px">Reference: '+esc(x.source)+'</div></div><div class="notice">This is a sample marketplace listing. It is not a verified provider offer or confirmation of date availability.</div><button class="btn btn-green widebtn" id="detailAdd">Add to event plan</button>';$('detailModal').classList.add('show');$('detailAdd').onclick=()=>{addToPlan(id);$('detailModal').classList.remove('show')}}
 function goToRequest(){navigate('requests');$('requestFormWrap').scrollIntoView({behavior:'smooth',block:'start'})}
