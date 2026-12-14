@@ -16,7 +16,7 @@ Marketplace principles:
 - A request is not a confirmed booking until availability and a written quote are accepted.
 
 ## 3. Pilot focus
-Initial geography: Karachi.
+Initial geography: Karachi only. The user-facing prototype restricts its marketplace city to Karachi so it does not imply operational coverage elsewhere.
 Suggested first customer segments: university/institutional events, SMEs and corporate seminars, and private celebrations in the 30–300 attendee range. Weddings and larger productions can be supported later, but their more complex custom scope should not define the first operating workflow.
 Initial categories: catering, venues, décor/styling, audio-visual production, photography/video, and event coordination.
 
@@ -78,3 +78,6 @@ Supply: approved providers by category/area, listing completeness, quote respons
 Demand: event briefs, provider views, shortlist rate, request-to-quote rate, quote-to-booking conversion.
 Operations: response time, cancellation rate, on-time completion, refund/dispute rate.
 Economics: gross booking value, take rate, net revenue after payment/support costs, customer acquisition cost and contribution margin.
+
+## 12. Competitive context
+Existing Karachi platforms already list event services and/or facilitate multi-vendor arrangements. Event Sahulat publishes venue and photography packages with scope and prices; EventGhar positions itself around venue, food, décor and photography as a coordinated bundle. Planit must not claim to be the first marketplace or imply an absence of competition. The proposed distinction to test is a customer-led multi-provider plan: users can independently discover and shortlist providers, compare service terms and send a shared event brief to selected vendors. This is a positioning hypothesis, not a demonstrated competitive advantage.
