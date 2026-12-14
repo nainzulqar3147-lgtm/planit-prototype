@@ -22,7 +22,7 @@
     <button class="navbtn primary" data-page="vendor">List your business</button>
     <button class="navbtn" data-page="review">Review desk <small>DEMO</small></button>
   </nav>
-  <select id="globalCity" class="cityselect" aria-label="Select city"><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Hyderabad</option></select>
+  <select id="globalCity" class="cityselect" aria-label="Select launch city"><option>Karachi</option></select>
 </header>
 
 <section id="page-explore" class="page active">
@@ -37,7 +37,7 @@
       <div class="searchfield"><label>GUESTS</label><input id="guestCount" type="number" min="1" value="120"></div>
       <button class="searchaction" id="findProviders">Find providers</button>
     </div>
-    <div class="hero-foot">Karachi pilot · Indicative prices · Vendor availability is confirmed after a request</div>
+    <div class="hero-foot">Karachi pilot · Indicative prices · Date and area are included in your enquiry; providers confirm availability manually</div>
   </div></section>
   <main class="wrap">
     <div class="sectionhead"><div><div class="eyebrow" style="color:#84978d">BROWSE BY SERVICE</div><h2>What does your event need?</h2><div class="subtle">Choose a category to explore relevant providers.</div></div></div>
@@ -79,7 +79,7 @@
           <div class="field"><label>Mobile number</label><input id="customerPhone" required inputmode="tel" placeholder="+92 3XX XXXXXXX"></div>
           <div class="field"><label>Event date</label><input id="requestDate" type="date" required></div>
           <div class="field"><label>Number of guests</label><input id="requestGuests" type="number" min="1" value="120" required></div>
-          <div class="field"><label>City</label><select id="requestCity"><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Hyderabad</option></select></div>
+          <div class="field"><label>City</label><select id="requestCity"><option>Karachi</option></select></div>
           <div class="field"><label>Area / venue</label><input id="requestArea" placeholder="e.g. Clifton, Gulshan, campus"></div>
         </div>
         <div class="field"><label>Event requirements / additional details</label><textarea id="requestNotes" placeholder="Mention the event format, timings, venue facilities and any special requirements."></textarea></div>
@@ -165,8 +165,8 @@ const samples=[
  {id:'s2',vendorId:'sample-caterers',vendor:'Planit Sample Catering Co.',category:'Catering',name:'Simple biryani meal',priceMin:650,priceMax:650,unit:'per guest',icon:'🍛',area:'Karachi · Multiple areas',description:'A basic meal option for gatherings. The published reference describes biryani with raita, salad and chutney.',inclusions:'Confirm portion size, menu, delivery, serving staff and minimum order.',source:'Momento Karachi catering guide, updated 2 October 2026.',status:'sample',kind:'sample'},
  {id:'s3',vendorId:'sample-av',vendor:'Sample AV Production',category:'Audio & visual',name:'Standard event AV setup',priceMin:80000,priceMax:250000,unit:'per event',icon:'🎚️',area:'Karachi · Subject to equipment availability',description:'Planning range for a standard event setup including screens or projector, PA, microphones and basic lighting. Equipment list and venue survey determine the final price.',inclusions:'Published range is for 150–300 attendees; not a confirmed quote for every event size.',source:'Tikkitx Pakistan AV planning guide, published approximately June 2026.',status:'sample',kind:'sample'},
  {id:'s4',vendorId:'sample-decor',vendor:'Sample Event Styling Studio',category:'Décor & styling',name:'Basic event décor setup',priceMin:30000,priceMax:30000,unit:'per event',icon:'✦',area:'Karachi · Quote depends on design',description:'A starting reference for a basic event styling setup. Design, backdrop size, floral work, installation and teardown affect the final quote.',inclusions:'Confirm stage dimensions, materials, flowers, transport and labour.',source:'EventGhar Karachi venue and décor guide, updated 14 November 2026.',status:'sample',kind:'sample'},
- {id:'s5',vendorId:'sample-photo',vendor:'Sample Frame Media',category:'Photography & video',name:'Event photography coverage',priceMin:12103,priceMax:26627,unit:'per hour',icon:'📸',area:'Karachi · Confirm travel area',description:'Published hourly benchmark for event photographers in Karachi. Four hours is used as the planning default in the estimate; deliverables vary by photographer.',inclusions:'Confirm crew size, edited photo count, delivery time, raw files and overtime.',source:'Event Couture Karachi vendor-rate guide, 2026.',status:'sample',kind:'sample'},
- {id:'s6',vendorId:'sample-venue',vendor:'Sample Open Lawn Listing',category:'Venues',name:'Event-ready open lawn · 400+ capacity',priceMin:66500,priceMax:66500,unit:'per 12 hours',icon:'🏛️',area:'Gulshan-e-Maymar · Karachi',description:'Published 12-hour starting listing for an event-ready lawn with stated capacity of 400+ guests. Not a suitable default for smaller events; availability and facilities must be confirmed.',inclusions:'Confirm capacity, generator, parking, washrooms, furniture, taxes and event restrictions.',source:'EventGhar Karachi venue price guide, updated 14 November 2026.',status:'sample',kind:'sample'},
+ {id:'s5',vendorId:'sample-photo',vendor:'Sample Frame Media',category:'Photography & video',name:'Event photography · 4-hour package',priceMin:45000,priceMax:45000,unit:'per event',icon:'📸',area:'Karachi · Citywide / confirm travel area',description:'Market benchmark for a 4-hour event package for up to 150 attendees, with one senior photographer and unlimited soft copies. This listing is a reference only, not a Planit partner offer.',inclusions:'Confirm edited deliverables, delivery time, travel, videography, raw files and overtime.',source:'Event Sahulat, Areeba Mansoor Photography 4-hour package listing, PKR 45,000.',status:'sample',kind:'sample'},
+ {id:'s6',vendorId:'sample-venue',vendor:'Sample Venue Listing Reference',category:'Venues',name:'Venue package · up to 200 guests',priceMin:50000,priceMax:50000,unit:'per event',icon:'🏛️',area:'Karachi · Venue-specific area to confirm',description:'Typical starting price in the up-to-200 guest venue group on Event Sahulat. This is a market benchmark, not a named Planit venue or a confirmed available slot.',inclusions:'Confirm actual venue address, capacity, time slot, AC, generator, furniture, parking, taxes and cancellation terms.',source:'Event Sahulat Karachi venue price guide, listing data updated 13 December 2026; typical starting price for up to 200 guests.',status:'sample',kind:'sample'},
  {id:'s7',vendorId:'sample-coordination',vendor:'Sample Event Operations',category:'Event coordination',name:'Day-of event coordination',priceMin:125000,priceMax:125000,unit:'per event',icon:'◷',area:'Karachi · Scope dependent',description:'Published starting guide for one lead operations director and one on-ground coordinator for an event day.',inclusions:'Confirm hours, staff count, rehearsal, vendor check-ins and responsibility boundaries.',source:'Momento published Karachi service pricing guide, 2026.',status:'sample',kind:'sample'}
 ];
 let state=loadState();
@@ -188,8 +188,8 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 function renderCategories(){$('categories').innerHTML=categories.map(c=>'<button class="cat '+(activeCategory===c.name?'active':'')+'" data-cat="'+esc(c.name)+'"><span class="caticon">'+c.icon+'</span><strong>'+esc(c.name)+'</strong><small>'+esc(c.desc)+'</small></button>').join('');document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{activeCategory=activeCategory===b.dataset.cat?'All':b.dataset.cat;$('categoryFilter').value=activeCategory;renderCategories();renderListings()}))}
 function currentGuests(){return Math.max(1,Number($('guestCount').value)||1)}
 function renderListings(){
- let q=$('searchInput').value.toLowerCase().trim(),cat=$('categoryFilter').value,loc=$('globalCity').value;
- let list=allListings().filter(x=>(cat==='All'||x.category===cat)&&(activeCategory==='All'||x.category===activeCategory)&&[x.vendor,x.name,x.category,x.description,x.area].join(' ').toLowerCase().includes(q));
+ let q=$('searchInput').value.toLowerCase().trim(),cat=$('categoryFilter').value,loc=$('globalCity').value,area=$('heroArea').value.toLowerCase().trim();
+ let list=allListings().filter(x=>(cat==='All'||x.category===cat)&&(activeCategory==='All'||x.category===activeCategory)&&(!area||x.area.toLowerCase().includes(area)||x.area.toLowerCase().includes('citywide'))&&[x.vendor,x.name,x.category,x.description,x.area].join(' ').toLowerCase().includes(q));
  if($('sortFilter').value==='low')list.sort((a,b)=>(a.priceMin||Infinity)-(b.priceMin||Infinity));
  if($('sortFilter').value==='high')list.sort((a,b)=>(b.priceMin||0)-(a.priceMin||0));
  $('resultMeta').textContent=list.length+' provider offers · '+loc+' · '+currentGuests()+' guests';
